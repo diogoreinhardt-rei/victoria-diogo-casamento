@@ -8,7 +8,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.diogoevictoria.com.br/convite.html">
     <meta property="og:title" content="Convite de Casamento — Victória & Diogo">
-    <meta property="og:description" content="Toque para abrir o nosso convite de casamento • 18 de Setembro de 2027.">
+    <meta property="og:description" content="Toque no envelope para abrir o nosso convite. 18 de Setembro de 2027.">
     <meta property="og:image" content="https://www.diogoevictoria.com.br/assets/capa-convite.jpg">
 
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
@@ -34,82 +34,115 @@
         .guest-banner {
             margin-bottom: 8px;
             font-family: 'Cormorant Garamond', serif;
-            font-size: 1.55rem;
+            font-size: 1.45rem;
             font-weight: 700;
             color: #5e1627;
             text-align: center;
         }
 
         .instruction {
-            margin-bottom: 20px;
+            margin-bottom: 24px;
             color: #6b1d2f;
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             font-weight: 600;
-            letter-spacing: 1.4px;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
             text-align: center;
-            animation: pulseText 1.8s ease-in-out infinite;
+            animation: pulse 2s infinite;
         }
 
-        @keyframes pulseText {
-            0%, 100% { opacity: 0.6; }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.65; }
             50% { opacity: 1; }
         }
 
-        /* Container do GIF / Envelope Inicial */
-        .envelope-container {
+        /* Estado Fechado: Envelope Marsala Sólido */
+        .envelope-box {
+            position: relative;
             width: 100%;
             max-width: 380px;
-            border-radius: 12px;
-            overflow: hidden;
+            height: 250px;
+            background: linear-gradient(145deg, #7a2136 0%, #4d1220 100%);
             border: 2px solid #c5a059;
-            box-shadow: 0 18px 40px rgba(74, 18, 31, 0.35);
+            border-radius: 10px;
+            box-shadow: 0 18px 40px rgba(74, 18, 31, 0.4);
             cursor: pointer;
-            background-color: #6b1d2f;
-            text-align: center;
-            transition: transform 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: transform 0.3s ease;
         }
 
-        .envelope-container:active {
+        .envelope-box:active {
             transform: scale(0.98);
         }
 
-        .envelope-gif {
+        /* Linhas decorativas em V simulando a aba do envelope */
+        .envelope-flap-line {
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
-            height: auto;
-            display: block;
+            height: 135px;
+            background: linear-gradient(180deg, #8c2840 0%, #63182a 100%);
+            border-bottom: 2px solid #c5a059;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            -webkit-clip-path: polygon(0 0, 100% 0, 50% 100%);
+            z-index: 1;
         }
 
-        .envelope-footer-bar {
-            background-color: #5e1627;
-            color: #f7efe5;
-            padding: 14px 12px;
+        /* Selo de Cera Dourado */
+        .wax-seal {
+            position: relative;
+            z-index: 2;
+            margin-top: 25px;
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #f0d492, #c5a059, #8f6b29);
+            border: 2px solid #f7efe5;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-family: 'Cinzel', serif;
-            font-size: 0.92rem;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            border-top: 1px solid #c5a059;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #4a121f;
         }
 
-        /* Cartão Aberto (Leitura Clara e Espaçada) */
+        .envelope-label {
+            position: relative;
+            z-index: 2;
+            margin-top: 16px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            color: #f7efe5;
+            text-transform: uppercase;
+        }
+
+        /* Estado Aberto: Cartão Completo com Alto Contraste */
         .invitation-card {
             display: none;
             width: 100%;
-            max-width: 430px;
+            max-width: 420px;
             background-color: #fffaf3;
             border: 2px solid #c5a059;
             outline: 6px solid #6b1d2f;
-            border-radius: 8px;
-            padding: 32px 22px;
+            border-radius: 6px;
+            padding: 28px 20px;
             text-align: center;
-            box-shadow: 0 20px 50px rgba(44, 26, 29, 0.28);
-            animation: cardReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            box-shadow: 0 20px 50px rgba(44, 26, 29, 0.3);
+            animation: cardReveal 0.7s ease forwards;
         }
 
         @keyframes cardReveal {
             0% {
                 opacity: 0;
-                transform: translateY(35px) scale(0.95);
+                transform: translateY(25px) scale(0.96);
             }
             100% {
                 opacity: 1;
@@ -120,92 +153,92 @@
         .card-guest-greeting {
             font-family: 'Cormorant Garamond', serif;
             font-weight: 700;
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             color: #6b1d2f;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             display: none;
         }
 
         .card-header {
             font-family: 'Cormorant Garamond', serif;
             font-style: italic;
-            font-size: 1.12rem;
+            font-size: 1.05rem;
             color: #4a3538;
         }
 
         .couple-names {
             font-family: 'Cinzel', serif;
-            font-size: 2rem;
+            font-size: 1.9rem;
             font-weight: 700;
             color: #6b1d2f;
-            margin: 10px 0;
+            margin: 8px 0;
             line-height: 1.2;
         }
 
         .divider {
-            width: 85px;
+            width: 80px;
             height: 2px;
             background-color: #c5a059;
-            margin: 14px auto;
+            margin: 12px auto;
         }
 
         .date-main {
             font-family: 'Cinzel', serif;
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             font-weight: 700;
             color: #6b1d2f;
         }
 
         .date-sub {
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 500;
             color: #3d2428;
-            margin-top: 3px;
+            margin-top: 2px;
         }
 
         .event-block {
-            margin: 18px 0;
-            padding: 16px 14px;
+            margin: 16px 0;
+            padding: 14px 10px;
             background-color: #f7efe5;
-            border: 1px solid rgba(197, 160, 89, 0.65);
+            border: 1px solid rgba(197, 160, 89, 0.6);
             border-radius: 6px;
         }
 
         .event-title {
             font-family: 'Cinzel', serif;
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             color: #6b1d2f;
             text-transform: uppercase;
             letter-spacing: 0.8px;
         }
 
         .event-time {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 600;
             color: #2c1a1d;
-            margin: 6px 0;
+            margin: 5px 0;
         }
 
         .event-place {
-            font-size: 0.98rem;
+            font-size: 0.92rem;
             font-weight: 700;
             color: #4a121f;
         }
 
         .event-address {
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             color: #3d2428;
-            margin-top: 5px;
-            line-height: 1.45;
+            margin-top: 4px;
+            line-height: 1.4;
         }
 
         .quote {
-            margin: 16px 0;
+            margin: 14px 0;
             font-style: italic;
             font-family: 'Cormorant Garamond', serif;
             font-weight: 700;
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             color: #6b1d2f;
         }
 
@@ -213,7 +246,7 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
-            margin-top: 18px;
+            margin-top: 16px;
         }
 
         .map-buttons {
@@ -224,9 +257,9 @@
 
         .btn {
             text-decoration: none;
-            padding: 13px 12px;
-            border-radius: 6px;
-            font-size: 0.82rem;
+            padding: 12px 12px;
+            border-radius: 5px;
+            font-size: 0.78rem;
             font-weight: 600;
             letter-spacing: 0.8px;
             text-transform: uppercase;
@@ -246,25 +279,45 @@
         }
 
         .rsvp-note {
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             font-weight: 500;
             color: #4a3538;
-            margin-top: 8px;
+            margin-top: 6px;
+        }
+
+        .audio-toggle {
+            position: fixed;
+            bottom: 16px;
+            right: 16px;
+            background: #6b1d2f;
+            color: #ffffff;
+            border: 2px solid #c5a059;
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            font-size: 1rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            z-index: 20;
         }
     </style>
 </head>
 <body>
 
     <div class="guest-banner" id="guestBanner"></div>
-    <p class="instruction" id="instructionText">Toque no envelope para ler o convite</p>
+    <p class="instruction" id="instructionText">Toque no selo para abrir o convite</p>
 
-    <!-- Capa com o GIF do envelope abrindo -->
-    <div class="envelope-container" id="envelopeBox" onclick="openEnvelope()">
-        <img src="envelope.gif" alt="Convite Victória & Diogo" class="envelope-gif">
-        <div class="envelope-footer-bar">Toque aqui para abrir</div>
+    <!-- Envelope Fechado -->
+    <div class="envelope-box" id="envelopeBox" onclick="openEnvelope()">
+        <div class="envelope-flap-line"></div>
+        <div class="wax-seal">V&D</div>
+        <p class="envelope-label">Victória & Diogo</p>
     </div>
 
-    <!-- Cartão Completo para Leitura -->
+    <!-- Cartão Aberto -->
     <div class="invitation-card" id="invitationCard">
         <p class="card-guest-greeting" id="cardGuestGreeting"></p>
         <p class="card-header">Com a bênção de Deus e de seus pais</p>
@@ -301,6 +354,11 @@
         </div>
     </div>
 
+    <audio id="bgMusic" loop preload="none">
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+    <button class="audio-toggle" id="audioToggle" onclick="toggleAudio()" title="Pausar/Tocar música">♫</button>
+
     <script>
         (function initPersonalization() {
             const params = new URLSearchParams(window.location.search);
@@ -324,7 +382,26 @@
             document.getElementById('instructionText').style.display = 'none';
             document.getElementById('guestBanner').style.display = 'none';
             document.getElementById('invitationCard').style.display = 'block';
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            const music = document.getElementById('bgMusic');
+            const audioToggle = document.getElementById('audioToggle');
+            if (music) {
+                music.play().then(() => {
+                    audioToggle.style.display = 'flex';
+                }).catch(() => {});
+            }
+        }
+
+        function toggleAudio() {
+            const music = document.getElementById('bgMusic');
+            const btn = document.getElementById('audioToggle');
+            if (music.paused) {
+                music.play();
+                btn.style.opacity = '1';
+            } else {
+                music.pause();
+                btn.style.opacity = '0.5';
+            }
         }
     </script>
 
