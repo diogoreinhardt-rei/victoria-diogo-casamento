@@ -5,25 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Convite de Casamento | Victória & Diogo</title>
 
-    <!-- Meta Tags para pré-visualização elegante no WhatsApp / Redes Sociais -->
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.diogoevictoria.com.br/convite.html">
     <meta property="og:title" content="Convite de Casamento — Victória & Diogo">
     <meta property="og:description" content="Toque no envelope para abrir o nosso convite. 18 de Setembro de 2027.">
-    <!-- Substitua pelo caminho de uma foto de vocês já hospedada no repositório -->
-    <meta property="og:image" content="https://diogoreinhardt-rei.github.io/victoria-diogo-casamento/assets/capa-convite.jpg">
+    <meta property="og:image" content="https://www.diogoevictoria.com.br/assets/capa-convite.jpg">
 
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --marsala: #6b1d2f;
-            --marsala-dark: #4a121f;
-            --marsala-light: #85263c;
-            --champagne: #f7efe5;
-            --champagne-dark: #e6d5c1;
-            --gold: #c5a059;
-            --text-dark: #2c1a1d;
-        }
-
         * {
             box-sizing: border-box;
             margin: 0;
@@ -31,117 +20,390 @@
         }
 
         body {
-            background: radial-gradient(circle at center, #fdfbf7 0%, var(--champagne-dark) 100%);
+            background-color: #efe2d1;
+            background-image: radial-gradient(circle at center, #faf3ea 0%, #e4d0b7 100%);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             font-family: 'Montserrat', sans-serif;
-            overflow-x: hidden;
-            padding: 20px;
+            padding: 24px 16px;
         }
 
         .guest-banner {
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             font-family: 'Cormorant Garamond', serif;
-            font-size: 1.35rem;
-            font-weight: 600;
-            color: var(--marsala);
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #5e1627;
             text-align: center;
-            min-height: 1.6rem;
         }
 
         .instruction {
-            margin-bottom: 25px;
-            color: var(--marsala);
+            margin-bottom: 24px;
+            color: #6b1d2f;
             font-size: 0.85rem;
+            font-weight: 600;
             letter-spacing: 1.5px;
             text-transform: uppercase;
-            animation: pulse 2s infinite;
             text-align: center;
-            transition: opacity 0.4s ease;
+            animation: pulse 2s infinite;
         }
 
         @keyframes pulse {
-            0%, 100% { opacity: 0.6; }
+            0%, 100% { opacity: 0.65; }
             50% { opacity: 1; }
         }
 
-        /* Container do Envelope */
-        .envelope-wrapper {
+        /* Estado Fechado: Envelope Marsala Sólido */
+        .envelope-box {
             position: relative;
             width: 100%;
-            max-width: 390px;
-            height: 260px;
+            max-width: 380px;
+            height: 250px;
+            background: linear-gradient(145deg, #7a2136 0%, #4d1220 100%);
+            border: 2px solid #c5a059;
+            border-radius: 10px;
+            box-shadow: 0 18px 40px rgba(74, 18, 31, 0.4);
             cursor: pointer;
-            perspective: 1000px;
-            transition: transform 0.7s ease;
-        }
-
-        .envelope-wrapper.open {
-            cursor: default;
-            transform: translateY(205px);
-        }
-
-        /* Fundo interno do envelope */
-        .envelope-back {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            background-color: var(--marsala-dark);
-            border-radius: 6px;
-            box-shadow: 0 15px 35px rgba(74, 18, 31, 0.35);
-        }
-
-        /* Cartão do Convite */
-        .card {
-            position: absolute;
-            left: 4%;
-            bottom: 10px;
-            width: 92%;
-            height: 230px;
-            background-color: var(--champagne);
-            border: 1px solid var(--gold);
-            border-radius: 4px;
-            padding: 20px 16px;
-            text-align: center;
-            transition: all 0.9s cubic-bezier(0.4, 0, 0.2, 1);
-            z-index: 2;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: transform 0.3s ease;
         }
 
-        /* Estado Aberto do Cartão */
-        .envelope-wrapper.open .card {
-            height: 645px;
-            bottom: 30px;
-            z-index: 5;
-            box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+        .envelope-box:active {
+            transform: scale(0.98);
         }
 
-        /* Abas Frontais do Envelope */
-        .envelope-front {
+        /* Linhas decorativas em V simulando a aba do envelope */
+        .envelope-flap-line {
             position: absolute;
-            width: 100%;
-            height: 100%;
-            z-index: 3;
-            pointer-events: none;
-        }
-
-        .envelope-front::before {
-            content: '';
-            position: absolute;
-            bottom: 0;
+            top: 0;
             left: 0;
-            border-left: 195px solid var(--marsala);
-            border-right: 195px solid var(--marsala-light);
-            border-top: 130px solid transparent;
-            border-bottom: 130px solid var(--marsala);
-            border-radius: 0 0 6px 6px;
+            width: 100%;
+            height: 135px;
+            background: linear-gradient(180deg, #8c2840 0%, #63182a 100%);
+            border-bottom: 2px solid #c5a059;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            -webkit-clip-path: polygon(0 0, 100% 0, 50% 100%);
+            z-index: 1;
         }
 
-        /* Aba Superior
+        /* Selo de Cera Dourado */
+        .wax-seal {
+            position: relative;
+            z-index: 2;
+            margin-top: 25px;
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #f0d492, #c5a059, #8f6b29);
+            border: 2px solid #f7efe5;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #4a121f;
+        }
+
+        .envelope-label {
+            position: relative;
+            z-index: 2;
+            margin-top: 16px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            color: #f7efe5;
+            text-transform: uppercase;
+        }
+
+        /* Estado Aberto: Cartão Completo com Alto Contraste */
+        .invitation-card {
+            display: none;
+            width: 100%;
+            max-width: 420px;
+            background-color: #fffaf3;
+            border: 2px solid #c5a059;
+            outline: 6px solid #6b1d2f;
+            border-radius: 6px;
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(44, 26, 29, 0.3);
+            animation: cardReveal 0.7s ease forwards;
+        }
+
+        @keyframes cardReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(25px) scale(0.96);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .card-guest-greeting {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #6b1d2f;
+            margin-bottom: 6px;
+            display: none;
+        }
+
+        .card-header {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: #4a3538;
+        }
+
+        .couple-names {
+            font-family: 'Cinzel', serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #6b1d2f;
+            margin: 8px 0;
+            line-height: 1.2;
+        }
+
+        .divider {
+            width: 80px;
+            height: 2px;
+            background-color: #c5a059;
+            margin: 12px auto;
+        }
+
+        .date-main {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #6b1d2f;
+        }
+
+        .date-sub {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #3d2428;
+            margin-top: 2px;
+        }
+
+        .event-block {
+            margin: 16px 0;
+            padding: 14px 10px;
+            background-color: #f7efe5;
+            border: 1px solid rgba(197, 160, 89, 0.6);
+            border-radius: 6px;
+        }
+
+        .event-title {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #6b1d2f;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .event-time {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #2c1a1d;
+            margin: 5px 0;
+        }
+
+        .event-place {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #4a121f;
+        }
+
+        .event-address {
+            font-size: 0.8rem;
+            color: #3d2428;
+            margin-top: 4px;
+            line-height: 1.4;
+        }
+
+        .quote {
+            margin: 14px 0;
+            font-style: italic;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #6b1d2f;
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .map-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 12px 12px;
+            border-radius: 5px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            display: block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: #6b1d2f;
+            color: #ffffff;
+        }
+
+        .btn-secondary {
+            border: 1.5px solid #6b1d2f;
+            color: #6b1d2f;
+            background-color: #ffffff;
+        }
+
+        .rsvp-note {
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: #4a3538;
+            margin-top: 6px;
+        }
+
+        .audio-toggle {
+            position: fixed;
+            bottom: 16px;
+            right: 16px;
+            background: #6b1d2f;
+            color: #ffffff;
+            border: 2px solid #c5a059;
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            font-size: 1rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            z-index: 20;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="guest-banner" id="guestBanner"></div>
+    <p class="instruction" id="instructionText">Toque no selo para abrir o convite</p>
+
+    <!-- Envelope Fechado -->
+    <div class="envelope-box" id="envelopeBox" onclick="openEnvelope()">
+        <div class="envelope-flap-line"></div>
+        <div class="wax-seal">V&D</div>
+        <p class="envelope-label">Victória & Diogo</p>
+    </div>
+
+    <!-- Cartão Aberto -->
+    <div class="invitation-card" id="invitationCard">
+        <p class="card-guest-greeting" id="cardGuestGreeting"></p>
+        <p class="card-header">Com a bênção de Deus e de seus pais</p>
+        <h1 class="couple-names">Victória & Diogo</h1>
+        <div class="divider"></div>
+
+        <p class="date-main">18 . 09 . 2027</p>
+        <p class="date-sub">Sábado</p>
+
+        <div class="event-block">
+            <p class="event-title">Cerimônia Religiosa</p>
+            <p class="event-time">Recepção às 18h00 • Início previsto às 19h00</p>
+            <p class="event-place">Catedral Basílica São Luiz Gonzaga</p>
+            <p class="event-address">R. Cidade de Atlântida, 34 — Novo Hamburgo/RS, 93310-020</p>
+        </div>
+
+        <div class="event-block">
+            <p class="event-title">Recepção dos Convidados</p>
+            <p class="event-time">A partir das 20h30</p>
+            <p class="event-place">Salão Facefeest Gremave</p>
+            <p class="event-address">Rua Amapá — Canoas/RS, 92340-000</p>
+        </div>
+
+        <p class="quote">"E que venha 18 de Setembro de 2027!"</p>
+
+        <div class="actions">
+            <a href="https://www.diogoevictoria.com.br/#rsvp" id="btnRsvp" class="btn btn-primary">Confirmar Presença</a>
+            <a href="https://www.diogoevictoria.com.br/#presentes" class="btn btn-secondary">Lista de Presentes & Site</a>
+            <div class="map-buttons">
+                <a href="https://www.google.com/maps/search/?api=1&query=Catedral+Bas%C3%ADlica+S%C3%A3o+Luiz+Gonzaga+R.+Cidade+de+Atl%C3%A2ntida+34+Novo+Hamburgo+RS" target="_blank" class="btn btn-secondary">Mapa Cerimônia</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Facefeest+Gremave+Rua+Amap%C3%A1+Canoas+RS" target="_blank" class="btn btn-secondary">Mapa Recepção</a>
+            </div>
+            <p class="rsvp-note">Por favor, confirme sua presença até 20/06/2027</p>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop preload="none">
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+    <button class="audio-toggle" id="audioToggle" onclick="toggleAudio()" title="Pausar/Tocar música">♫</button>
+
+    <script>
+        (function initPersonalization() {
+            const params = new URLSearchParams(window.location.search);
+            const guest = params.get('para');
+
+            if (guest && guest.trim() !== '') {
+                const cleanName = guest.trim();
+                document.getElementById('guestBanner').textContent = `Para: ${cleanName}`;
+                
+                const cardGreeting = document.getElementById('cardGuestGreeting');
+                cardGreeting.textContent = `Queridos ${cleanName},`;
+                cardGreeting.style.display = 'block';
+
+                const btnRsvp = document.getElementById('btnRsvp');
+                btnRsvp.href = `https://www.diogoevictoria.com.br/?convidado=${encodeURIComponent(cleanName)}#rsvp`;
+            }
+        })();
+
+        function openEnvelope() {
+            document.getElementById('envelopeBox').style.display = 'none';
+            document.getElementById('instructionText').style.display = 'none';
+            document.getElementById('guestBanner').style.display = 'none';
+            document.getElementById('invitationCard').style.display = 'block';
+
+            const music = document.getElementById('bgMusic');
+            const audioToggle = document.getElementById('audioToggle');
+            if (music) {
+                music.play().then(() => {
+                    audioToggle.style.display = 'flex';
+                }).catch(() => {});
+            }
+        }
+
+        function toggleAudio() {
+            const music = document.getElementById('bgMusic');
+            const btn = document.getElementById('audioToggle');
+            if (music.paused) {
+                music.play();
+                btn.style.opacity = '1';
+            } else {
+                music.pause();
+                btn.style.opacity = '0.5';
+            }
+        }
+    </script>
+
+</body>
+</html>
