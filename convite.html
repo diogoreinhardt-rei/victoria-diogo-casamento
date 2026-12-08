@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convite de Casamento | Victória & Diogo</title>
+
+    <!-- Meta Tags para pré-visualização elegante no WhatsApp / Redes Sociais -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Convite de Casamento — Victória & Diogo">
+    <meta property="og:description" content="Toque no envelope para abrir o nosso convite. 18 de Setembro de 2027.">
+    <!-- Substitua pelo caminho de uma foto de vocês já hospedada no repositório -->
+    <meta property="og:image" content="https://diogoreinhardt-rei.github.io/victoria-diogo-casamento/assets/capa-convite.jpg">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --marsala: #6b1d2f;
+            --marsala-dark: #4a121f;
+            --marsala-light: #85263c;
+            --champagne: #f7efe5;
+            --champagne-dark: #e6d5c1;
+            --gold: #c5a059;
+            --text-dark: #2c1a1d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #fdfbf7 0%, var(--champagne-dark) 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .guest-banner {
+            margin-bottom: 10px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--marsala);
+            text-align: center;
+            min-height: 1.6rem;
+        }
+
+        .instruction {
+            margin-bottom: 25px;
+            color: var(--marsala);
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            animation: pulse 2s infinite;
+            text-align: center;
+            transition: opacity 0.4s ease;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        /* Container do Envelope */
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 390px;
+            height: 260px;
+            cursor: pointer;
+            perspective: 1000px;
+            transition: transform 0.7s ease;
+        }
+
+        .envelope-wrapper.open {
+            cursor: default;
+            transform: translateY(205px);
+        }
+
+        /* Fundo interno do envelope */
+        .envelope-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: var(--marsala-dark);
+            border-radius: 6px;
+            box-shadow: 0 15px 35px rgba(74, 18, 31, 0.35);
+        }
+
+        /* Cartão do Convite */
+        .card {
+            position: absolute;
+            left: 4%;
+            bottom: 10px;
+            width: 92%;
+            height: 230px;
+            background-color: var(--champagne);
+            border: 1px solid var(--gold);
+            border-radius: 4px;
+            padding: 20px 16px;
+            text-align: center;
+            transition: all 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Estado Aberto do Cartão */
+        .envelope-wrapper.open .card {
+            height: 645px;
+            bottom: 30px;
+            z-index: 5;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+        }
+
+        /* Abas Frontais do Envelope */
+        .envelope-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .envelope-front::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            border-left: 195px solid var(--marsala);
+            border-right: 195px solid var(--marsala-light);
+            border-top: 130px solid transparent;
+            border-bottom: 130px solid var(--marsala);
+            border-radius: 0 0 6px 6px;
+        }
+
+        /* Aba Superior
